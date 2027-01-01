@@ -2,8 +2,6 @@
 
 `models.py` holds the rules of the Retro Rental Store. `main.py` handles input and CSV files. Keeping them apart means the rules can be tested without the menu.
 
-In each **Weakness** note, "Say" is an honest way to explain it.
-
 ## Errors
 
 | Class                  | Raised when                                  |
@@ -19,7 +17,6 @@ In each **Weakness** note, "Say" is an honest way to explain it.
 - `MemberNameError.__init__(message)` supplies a default message.
 
 **Weakness:** changing the module hides where an error was defined.
-**Say:** "It was for cleaner output. I would remove it in a larger project."
 
 ## ID functions
 
@@ -30,7 +27,6 @@ In each **Weakness** note, "Say" is an honest way to explain it.
 | `generate_id()` | A prefix such as `R261231-` |
 
 **Weakness:** month and day are not padded, so 11 January and 1 November both give `111`.
-**Say:** "The running count still separates items. Two-digit dates would fix the prefix."
 
 ## `Status`
 
@@ -64,9 +60,9 @@ The shared base for books and DVDs. You cannot create one directly.
 
 **Weaknesses**
 
-- The counter resets when the program restarts. **Say:** "`main.py` restores it from `shelf.csv`."
-- `change_id` and `change_title` are public and unchecked. **Say:** "Only the interface should call them; Python does not enforce that here."
-- `return_date` is never updated. **Say:** "Return dates are stored in the transaction log. The attribute can be removed."
+- The counter resets when the program restarts.
+- `change_id` and `change_title` are public and unchecked.
+- `return_date` is never updated.
 
 ## `Book` and `Dvd`
 
@@ -99,10 +95,10 @@ Both inherit everything above. This is **polymorphism**: the same fee method use
 
 **Weaknesses**
 
-- A name of only spaces passes, then becomes empty. **Say:** "I should strip before checking."
-- The unescaped `.` in the pattern accepts `a@gmailXcom`. **Say:** "It needs `\.` to mean a real dot."
-- The penalty can be negative. **Say:** "A range check is needed."
-- `limit_used` is public. **Say:** "It made CSV reloading simple, but a controlled method would be safer."
+- A name of only spaces passes, then becomes empty.
+- The unescaped `.` in the pattern accepts `a@gmailXcom`.
+- The penalty can be negative.
+- `limit_used` is public.
 
 ## `Loan`
 
@@ -114,7 +110,6 @@ Both inherit everything above. This is **polymorphism**: the same fee method use
 The method also stores `name`, `email`, `penalty`, `limit`, `item_name`, `item_id` and `rent_date` on the `Loan` object.
 
 **Weakness:** those stored values are overwritten on every call and are not needed.
-**Say:** "Local variables would be enough, since only the dictionary is used."
 
 ## `Library`
 
@@ -131,6 +126,6 @@ The librarian. It has no stored data of its own.
 
 **Weaknesses**
 
-- `return_item` does not check who borrowed the item. **Say:** "`main.py` checks the transaction log first."
-- `search` prints and returns nothing. **Say:** "Returning a list would be easier to test and reuse."
-- `type` hides a Python built-in name. **Say:** "`item_type` would be clearer."
+- `return_item` does not check who borrowed the item.
+- `search` prints and returns nothing.
+- `type` hides a Python built-in name.

@@ -65,7 +65,7 @@ Only `@gmail.com` addresses are accepted. Item IDs are saved in `shelf.csv`.
 | `Status`      | Marks an item as available or unavailable                               |
 | Custom errors | Report invalid details, unavailable items and loan limits               |
 
-Item IDs combine the date and a running count, for example `R261231-0001`. This allows for **10,000** unique IDs daily
+Item IDs combine the date and a running count, for example `R261231-0001`. The count continues across days, so each new item gets a new number.
 
 ### `main.py`: the interface
 
@@ -95,3 +95,7 @@ The project was built iteratively, one part at a time: first an algorithm in pla
 
 - There is no option to pay off a penalty.
 - Returns match the borrower by name, so members with the same name are not told apart.
+
+## License
+
+This project is available under the [MIT License](LICENSE).
